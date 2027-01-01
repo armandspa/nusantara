@@ -22,6 +22,9 @@ export const ArticlesTable = () => {
 	const [status, setStatus] = useState(false);
 	const [alert, setAlert] = useState(false);
 
+	const limit = 5;
+	const [offset, setOffset] = useState(0);
+
 	async function handleDelete({ id }: { id: number }) {
 		try {
 			const token = localStorage.getItem("token");
@@ -51,7 +54,7 @@ export const ArticlesTable = () => {
 		async function main() {
 			try {
 				const result = await apiRequest({
-					endpoint: "/api/articles",
+					endpoint: "/api/articles?limit=" + limit + "&offset="+ offset,
 					method: "GET",
 				});
 				setArticles(result.data);
@@ -61,7 +64,7 @@ export const ArticlesTable = () => {
 		}
 
 		main();
-	}, []);
+	}, [limit, offset]);
 
 	return (
 		<>
@@ -212,7 +215,7 @@ export const ArticlesTable = () => {
 				</table>
 			</div>
 			{/* Pagination */}
-				<Pagination />
+				<Pagination limit={limit}  setOffset={setOffset} />
 		</>
 	);
 };
