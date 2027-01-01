@@ -1,4 +1,6 @@
-# Getting Started
+# Nusantara
+
+## Getting Started
 
 ## Overview
 
@@ -128,4 +130,3 @@ Request Header:
 
 - [x] `GET /api/articles?limit=value&offset=value` - get All articles [GO](docs/article.md#get-all-articles)
 - [x] `GET /api/articles?id=id` - get by id  [GO](docs/article.md#get-by-id)
-# nusantara
