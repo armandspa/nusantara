@@ -1,0 +1,80 @@
+/* * {
+    border: 1px solid red;
+} */
+
+body {
+    background-color: #f0f0f0;
+}
+
+.wrapper-register {
+    /* border: 1px solid blue; */
+    width: 640px;
+    margin: auto;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 5px;
+    position: relative;
+}
+
+.wrapper-register form {
+    /* border: 1px solid green; */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper-register form input {
+    margin-bottom: 10px;
+    padding: 5px;
+    outline: none;
+}
+
+.wrapper-register form button {
+    padding: 10px;
+    background-color: #0070f3;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.wrapper-register .announcement {
+    /* border: 1px solid yellow; */
+    padding: 20px;
+    font-size: 14px;
+    font-weight: light;
+    color: #333;
+    font-style: italic;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+
+.error {
+    /* color: red; */
+    color: rgb(240, 107, 45);
+}
+
+.success {
+    color: green;
+}
+
+.wrapper-register .announcement .notification {
+    /* border: 1px solid #ccc; */
+    /* border: 1px solid red; */
+    /* border-top: 1px solid gainsboro; */
+    position: absolute;
+    top: 0;
+    padding: 25px;
+    left: 0;
+    width: 100%;
+    letter-spacing: 1px;
+    height: 100%;
+    background-color: rgba(242, 236, 236, 0.146);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 300;
+    text-align: center;
+}

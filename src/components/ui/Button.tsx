@@ -1,0 +1,35 @@
+// src/components/SubmitButton.tsx
+import React from "react";
+
+interface SubmitButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+	loading?: boolean;
+	loadingText?: string;
+	text?: string;
+}
+
+export default function Button({
+	loading = false,
+	loadingText = "Loading...",
+	text = "Submit",
+	type = "submit",
+	disabled = false,
+	...props
+}: SubmitButtonProps) {
+	return (
+		<button
+			type={type}
+			disabled={loading || disabled}
+			className={`w-full py-3 px-4 mt-6 from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform  transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2`}
+			{...props}
+		>
+			{loading ? (
+				<>
+					<span className=" w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+					<span>{loadingText}</span>
+				</>
+			) : (
+				<span>{text}</span>
+			)}
+		</button>
+	);
+}
