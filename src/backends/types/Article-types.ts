@@ -17,6 +17,7 @@ interface Get {
 	published: boolean;
 	username: string;
 	content?: string;
+	thumbnail?: string;
 }
 
 interface Update {

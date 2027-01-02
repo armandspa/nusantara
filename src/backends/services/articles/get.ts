@@ -58,21 +58,23 @@ export const get = async ({
 			date: true,
 			published: true,
 			username: true,
-			 ...(id && { content: true }), // Jika id tersedia makan content juga di tampilkan
+			images: true,
+			...(id && { content: true }), // Jika id tersedia makan content juga di tampilkan
 		},
 	});
 
-	// const total = await prisma.article.count({
-	// 	where: {
-	// 		username: username,
-	// 		...(id && { id }),
-	// 		...(search && { title: { contains: search } }),
-	// 	},
-	// });
+	const articlesWithThumbnail = articles.map((article) => ({
+		...article,
+		thumbnail:
+			Array.isArray(article.images) &&
+			typeof article.images[0] === "string"
+				? article.images[0]
+				: "",
+	}));
 
 	return {
 		success: true,
 		status: 200,
-		data: articles,
+		data: articlesWithThumbnail,
 	};
 };
