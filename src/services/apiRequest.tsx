@@ -17,7 +17,7 @@ interface ApiRequest {
 
 export async function apiRequest({ endpoint, method, body }: ApiRequest) {
 	const token = localStorage.getItem("token");
-	console.log(body, "iii");
+
 	const response = await fetch(endpoint, {
 		method,
 		headers: {
@@ -29,7 +29,7 @@ export async function apiRequest({ endpoint, method, body }: ApiRequest) {
 
 	const result = await response.json();
 	if (!response.ok) {
-		console.log(result)
+		console.log(result);
 		throw new Error(result.data || "Request failed");
 	}
 

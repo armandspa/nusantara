@@ -6,33 +6,28 @@ interface Params {
 	username?: string;
 }
 
-export const get = async ({
-	username,
-	role,
-}: Params): Promise<GetResponse> => {
+export const get = async ({ username, role }: Params): Promise<GetResponse> => {
 	try {
-        
-        let count = 0;
-        if (role !== process.env.ADMIN_ROLE) {
+		console.log("Getting stats for user:", username, "with role:", role);
+		
+		let totalArticles = 0;
+		if (role !== process.env.ADMIN_ROLE) {
+			totalArticles = await prisma.article.count({
+				where: {
+					username: username,
+				},
+			});
+		} else {
+			totalArticles = await prisma.article.count();
+		}
 
-            count = await prisma.article.count({
-                where: {
-                    username: username,
-    
-                },
-            });
-        } else {
-            count = await prisma.article.count();
-        }
-
-
-        console.log("Total articles:", count);
+		console.log("Total articles:", totalArticles);
 		return {
 			success: true,
 			status: 200,
 			data: [
 				{
-					total_articles: count,
+					total_articles: totalArticles,
 				},
 			],
 		};
@@ -42,7 +37,7 @@ export const get = async ({
 		return {
 			success: false,
 			status: 500,
-			error: "Internal server error",
+			error: "Internal server error fdg",
 		};
 	}
 };

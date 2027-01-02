@@ -6,7 +6,6 @@ import Link from "next/link";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import { ArticlesTable } from "@/components/data/ArticlesTable";
 import Search from "@/components/data/Search";
-import { Pagination } from "@/components/navigations/Pagination";
 
 // icons
 import { FaDatabase } from "react-icons/fa6";

@@ -7,17 +7,19 @@ export default async function handler(
 ) {
 	try {
 		const session = JSON.parse(req.headers["x-user"] as string);
-
+		console.log("Session data:", session);
 		// Get articles
 		if (req.method === "GET") {
-			if (!session.success) {
-				return res.status(401).json({ error: session.error });
+			let username: string | undefined;
+			let role: string | undefined;
+			if (session.success === true) {
+				username = session.data.username;
+				role = session.data.role;
 			}
-
-			console.log("Session user:", session);
-			const { username, role } = session.data;
-
+			
 			const response = await get({ username, role });
+			console.log("Response from get function:", response);
+			
 			return res.status(response.status).json(response);
 		}
 

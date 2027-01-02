@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Footer } from "@/components/faces/Footer";
 import Header from "@/components/faces/Header";
 
-import { apiRequest } from "@/services/apiRequest";
+import { publicRequest } from "@/services/publicRequest";
 
 interface Article {
 	id: number;
@@ -20,7 +20,7 @@ export default function Home() {
 	useEffect(() => {
 		async function Main() {
 			try {
-				const result = await apiRequest({
+				const result = await publicRequest({
 					endpoint: "/api/articles",
 					method: "GET",
 				});
