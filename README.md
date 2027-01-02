@@ -24,6 +24,7 @@ ROLE_ADMIN="ADMIN"
 # jwt
 ACCESS_TOKEN_SECRET="secret"
 ACCESS_TIMEOUT="20m"
+NEXT_PUBLIC_API_URL="http://localhost:3000/api/articles/uploads/articles/"
 ```
 
 ```bash
